@@ -1,0 +1,226 @@
+{
+  "panels": [
+    {
+      "id": "P1",
+      "attestation": "none",
+      "size": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "id": "P2",
+      "attestation": "visible",
+      "size": [
+        1280,
+        1024
+      ]
+    }
+  ],
+  "documents": [
+    {
+      "id": "F33",
+      "revision": 1,
+      "file": "terms-v1.txt",
+      "sha256": "820f643ca0cd3c006656105b70cd78d987c8cba00ee97660ae51a493aef20478"
+    },
+    {
+      "id": "F33",
+      "revision": 2,
+      "file": "terms-v2.txt",
+      "sha256": "5cdf471035678c505d6bd6e84074f0a3c9e44c8f03016dcd7214ed92ea80991d"
+    }
+  ],
+  "clauses": [
+    {
+      "block": "receipt",
+      "rev": [
+        1,
+        2
+      ],
+      "bounds": [
+        80,
+        180,
+        320,
+        140
+      ],
+      "scope": "independent"
+    },
+    {
+      "block": "return",
+      "rev": [
+        1
+      ],
+      "bounds": [
+        180,
+        410,
+        400,
+        115
+      ]
+    },
+    {
+      "block": "return",
+      "rev": [
+        2
+      ],
+      "bounds": [
+        180,
+        410,
+        550,
+        169
+      ]
+    }
+  ],
+  "coordinates": [
+    {
+      "panel": "P1",
+      "penRange": [
+        0,
+        16383
+      ],
+      "scale": 0.75,
+      "offset": [
+        0,
+        100
+      ]
+    },
+    {
+      "panel": "P2",
+      "penRange": [
+        0,
+        32767
+      ],
+      "scale": 1,
+      "offset": [
+        0,
+        0
+      ]
+    }
+  ],
+  "display": [
+    {
+      "panel": "P1",
+      "at": 71,
+      "revision": 1,
+      "viewport": [
+        0,
+        0,
+        800,
+        610
+      ],
+      "kind": "observed"
+    },
+    {
+      "panel": "P1",
+      "at": 105,
+      "revision": 2,
+      "viewport": [
+        0,
+        0,
+        800,
+        610
+      ],
+      "kind": "sent"
+    },
+    {
+      "panel": "P2",
+      "at": 147,
+      "revision": 2,
+      "viewport": [
+        100,
+        0,
+        720,
+        650
+      ],
+      "kind": "confirmed",
+      "session": "V2",
+      "sha256": "5cdf471035678c505d6bd6e84074f0a3c9e44c8f03016dcd7214ed92ea80991d"
+    }
+  ],
+  "pen": [
+    {
+      "panel": "P1",
+      "boot": "h0",
+      "stroke": "r8",
+      "seq": 1,
+      "at": 91,
+      "phase": "down",
+      "point": [
+        1450,
+        3500
+      ]
+    },
+    {
+      "panel": "P1",
+      "boot": "h0",
+      "stroke": "r8",
+      "seq": 2,
+      "at": 94,
+      "phase": "up",
+      "point": [
+        1820,
+        3700
+      ]
+    },
+    {
+      "panel": "P1",
+      "boot": "h1",
+      "stroke": "r8",
+      "seq": 1,
+      "at": 110,
+      "phase": "down",
+      "point": [
+        1407,
+        9500
+      ]
+    }
+  ],
+  "handoff": [
+    {
+      "document": "F33",
+      "block": "receipt",
+      "revision": 1,
+      "at": 99,
+      "actual": "window-2"
+    }
+  ],
+  "bagTravel": [
+    {
+      "bag": "B17",
+      "kind": "pen",
+      "id": "h0-r8",
+      "window": [
+        99,
+        119
+      ]
+    },
+    {
+      "bag": "B17",
+      "kind": "text",
+      "id": "F33-1",
+      "digest": "820f643ca0cd3c006656105b70cd78d987c8cba00ee97660ae51a493aef20478",
+      "window": [
+        141,
+        167
+      ]
+    },
+    {
+      "bag": "B18",
+      "kind": "notice",
+      "id": "F33-2",
+      "window": [
+        122,
+        135
+      ]
+    },
+    {
+      "bag": "B17",
+      "kind": "display",
+      "id": "P1-71",
+      "window": [
+        151,
+        179
+      ]
+    }
+  ]
+}
