@@ -1,14 +1,17 @@
 {
   "name": "document-signing-pad-proof",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "engines": {
     "node": ">=22.14.0 <23"
   },
   "scripts": {
-    "build": "node --check scripts/inspect.mjs",
+    "build": "node scripts/build-check.mjs",
     "inspect": "node scripts/inspect.mjs",
+    "analyze": "node scripts/analyze.mjs",
+    "demo": "node scripts/demo.mjs",
+    "start": "node server/main.mjs",
     "test": "node --test"
   }
 }

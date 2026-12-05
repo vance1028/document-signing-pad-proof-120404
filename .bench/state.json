@@ -1,0 +1,474 @@
+{
+  "format": "signing-bench/1",
+  "station": "window-1",
+  "createdAt": "2026-12-05T06:48:38.031Z",
+  "counters": {
+    "confirmation": 0,
+    "case": 0,
+    "bag": 0,
+    "ack": 0,
+    "query": 1,
+    "display": 0
+  },
+  "panels": {
+    "P1": {
+      "id": "P1",
+      "attestation": "none",
+      "size": [
+        1920,
+        1080
+      ],
+      "penRange": [
+        0,
+        16383
+      ],
+      "scale": 0.75,
+      "offset": [
+        0,
+        100
+      ],
+      "label": "旧版共享显示签批板"
+    },
+    "P2": {
+      "id": "P2",
+      "attestation": "visible",
+      "size": [
+        1280,
+        1024
+      ],
+      "penRange": [
+        0,
+        32767
+      ],
+      "scale": 1,
+      "offset": [
+        0,
+        0
+      ],
+      "label": "新版实显签批板"
+    }
+  },
+  "texts": {
+    "T-F33-1": {
+      "kind": "text",
+      "id": "T-F33-1",
+      "docId": "F33",
+      "revision": 1,
+      "name": "terms-v1.txt",
+      "sha256": "820f643ca0cd3c006656105b70cd78d987c8cba00ee97660ae51a493aef20478",
+      "byteLength": 36,
+      "text": "F33\n确认收到器材\n当班归回\n",
+      "bytesBase64": "RjMzCuehruiupOaUtuWIsOWZqOadkArlvZPnj63lvZLlm54K",
+      "source": "materials",
+      "createdAt": "2026-12-05T06:48:38.038Z"
+    },
+    "T-F33-2": {
+      "kind": "text",
+      "id": "T-F33-2",
+      "docId": "F33",
+      "revision": 2,
+      "name": "terms-v2.txt",
+      "sha256": "5cdf471035678c505d6bd6e84074f0a3c9e44c8f03016dcd7214ed92ea80991d",
+      "byteLength": 42,
+      "text": "F33\n确认收到器材\n在两日内归回\n",
+      "bytesBase64": "RjMzCuehruiupOaUtuWIsOWZqOadkArlnKjkuKTml6XlhoXlvZLlm54K",
+      "source": "materials",
+      "createdAt": "2026-12-05T06:48:38.040Z"
+    }
+  },
+  "columns": {
+    "F33@1#receipt": {
+      "kind": "column",
+      "key": "F33@1#receipt",
+      "docId": "F33",
+      "revision": 1,
+      "block": "receipt",
+      "label": "收到器材确认栏",
+      "bounds": [
+        80,
+        180,
+        320,
+        140
+      ],
+      "scope": "independent",
+      "required": false,
+      "independent": true,
+      "clauseText": "确认收到器材",
+      "lineIndex": 1,
+      "source": "materials"
+    },
+    "F33@2#receipt": {
+      "kind": "column",
+      "key": "F33@2#receipt",
+      "docId": "F33",
+      "revision": 2,
+      "block": "receipt",
+      "label": "收到器材确认栏",
+      "bounds": [
+        80,
+        180,
+        320,
+        140
+      ],
+      "scope": "independent",
+      "required": false,
+      "independent": true,
+      "clauseText": "确认收到器材",
+      "lineIndex": 1,
+      "source": "materials"
+    },
+    "F33@1#return": {
+      "kind": "column",
+      "key": "F33@1#return",
+      "docId": "F33",
+      "revision": 1,
+      "block": "return",
+      "label": "归还条件签批栏",
+      "bounds": [
+        180,
+        410,
+        400,
+        115
+      ],
+      "scope": "condition",
+      "required": true,
+      "independent": false,
+      "clauseText": "当班归回",
+      "lineIndex": 2,
+      "source": "materials"
+    },
+    "F33@2#return": {
+      "kind": "column",
+      "key": "F33@2#return",
+      "docId": "F33",
+      "revision": 2,
+      "block": "return",
+      "label": "归还条件签批栏",
+      "bounds": [
+        180,
+        410,
+        550,
+        169
+      ],
+      "scope": "condition",
+      "required": true,
+      "independent": false,
+      "clauseText": "在两日内归回",
+      "lineIndex": 2,
+      "source": "materials"
+    }
+  },
+  "displays": {
+    "P1-71": {
+      "kind": "display",
+      "id": "P1-71",
+      "panel": "P1",
+      "at": 71,
+      "mode": "observed",
+      "document": {
+        "docId": "F33",
+        "revision": 1,
+        "sha256": "820f643ca0cd3c006656105b70cd78d987c8cba00ee97660ae51a493aef20478"
+      },
+      "session": null,
+      "viewport": [
+        0,
+        0,
+        800,
+        610
+      ],
+      "zoom": 1,
+      "scroll": [
+        0,
+        0
+      ],
+      "cssViewport": null,
+      "blocks": [],
+      "source": "materials"
+    },
+    "P1-105": {
+      "kind": "display",
+      "id": "P1-105",
+      "panel": "P1",
+      "at": 105,
+      "mode": "sent",
+      "document": {
+        "docId": "F33",
+        "revision": 2,
+        "sha256": "5cdf471035678c505d6bd6e84074f0a3c9e44c8f03016dcd7214ed92ea80991d"
+      },
+      "session": null,
+      "viewport": [
+        0,
+        0,
+        800,
+        610
+      ],
+      "zoom": 1,
+      "scroll": [
+        0,
+        0
+      ],
+      "cssViewport": null,
+      "blocks": [],
+      "source": "materials"
+    },
+    "P2-147": {
+      "kind": "display",
+      "id": "P2-147",
+      "panel": "P2",
+      "at": 147,
+      "mode": "confirmed",
+      "document": {
+        "docId": "F33",
+        "revision": 2,
+        "sha256": "5cdf471035678c505d6bd6e84074f0a3c9e44c8f03016dcd7214ed92ea80991d"
+      },
+      "session": "V2",
+      "viewport": [
+        100,
+        0,
+        720,
+        650
+      ],
+      "zoom": 1,
+      "scroll": [
+        0,
+        0
+      ],
+      "cssViewport": null,
+      "blocks": [],
+      "source": "materials"
+    }
+  },
+  "contacts": {
+    "P1|h0|r8": {
+      "key": "P1|h0|r8",
+      "panel": "P1",
+      "boot": "h0",
+      "stroke": "r8",
+      "frames": [
+        {
+          "panel": "P1",
+          "boot": "h0",
+          "stroke": "r8",
+          "seq": 1,
+          "at": 91,
+          "phase": "down",
+          "point": [
+            1450,
+            3500
+          ]
+        },
+        {
+          "panel": "P1",
+          "boot": "h0",
+          "stroke": "r8",
+          "seq": 2,
+          "at": 94,
+          "phase": "up",
+          "point": [
+            1820,
+            3700
+          ]
+        }
+      ],
+      "frameCount": 2,
+      "duplicateFrames": 0,
+      "seqConflict": false,
+      "status": "complete",
+      "hasDown": true,
+      "hasUp": true,
+      "firstAt": 91,
+      "lastAt": 94,
+      "mappedPoints": [
+        {
+          "seq": 1,
+          "phase": "down",
+          "tick": [
+            1450,
+            3500
+          ],
+          "page": [
+            127.44918513092838,
+            273.04522981138985
+          ]
+        },
+        {
+          "seq": 2,
+          "phase": "up",
+          "tick": [
+            1820,
+            3700
+          ],
+          "page": [
+            159.97070133675152,
+            282.933528657755
+          ]
+        }
+      ],
+      "pagePoints": [
+        [
+          127.44918513092838,
+          273.04522981138985
+        ],
+        [
+          159.97070133675152,
+          282.933528657755
+        ]
+      ]
+    },
+    "P1|h1|r8": {
+      "key": "P1|h1|r8",
+      "panel": "P1",
+      "boot": "h1",
+      "stroke": "r8",
+      "frames": [
+        {
+          "panel": "P1",
+          "boot": "h1",
+          "stroke": "r8",
+          "seq": 1,
+          "at": 110,
+          "phase": "down",
+          "point": [
+            1407,
+            9500
+          ]
+        }
+      ],
+      "frameCount": 1,
+      "duplicateFrames": 0,
+      "seqConflict": false,
+      "status": "half",
+      "hasDown": true,
+      "hasUp": false,
+      "firstAt": 110,
+      "lastAt": 110,
+      "mappedPoints": [
+        {
+          "seq": 1,
+          "phase": "down",
+          "tick": [
+            1407,
+            9500
+          ],
+          "page": [
+            123.66965757187327,
+            569.694195202344
+          ]
+        }
+      ],
+      "pagePoints": [
+        [
+          123.66965757187327,
+          569.694195202344
+        ]
+      ]
+    }
+  },
+  "confirmations": {},
+  "bags": {},
+  "inbox": {},
+  "notices": {},
+  "cases": {},
+  "handoffs": [
+    {
+      "document": "F33",
+      "block": "receipt",
+      "revision": 1,
+      "at": 99,
+      "actual": "window-2",
+      "id": "HO-99-F33-receipt"
+    }
+  ],
+  "acks": [],
+  "queries": [
+    {
+      "requestId": "Q-mxa227p1-1",
+      "station": "window-1",
+      "caseId": null,
+      "at": "2026-12-05T06:52:31.477Z",
+      "passable": 0,
+      "pending": 0
+    }
+  ],
+  "events": [
+    {
+      "at": "2026-12-05T06:48:38.035Z",
+      "type": "panel-registered",
+      "detail": {
+        "id": "P1",
+        "attestation": "none"
+      }
+    },
+    {
+      "at": "2026-12-05T06:48:38.035Z",
+      "type": "panel-registered",
+      "detail": {
+        "id": "P2",
+        "attestation": "visible"
+      }
+    },
+    {
+      "at": "2026-12-05T06:48:38.040Z",
+      "type": "materials-ingested",
+      "detail": {
+        "panels": 2,
+        "texts": 2,
+        "columns": 4,
+        "displays": 3,
+        "contacts": 2
+      }
+    },
+    {
+      "at": "2026-12-05T06:52:31.477Z",
+      "type": "query",
+      "detail": {
+        "requestId": "Q-mxa227p1-1",
+        "station": "window-1",
+        "passable": 0,
+        "pending": 0
+      }
+    }
+  ],
+  "travelPlan": [
+    {
+      "bag": "B17",
+      "kind": "pen",
+      "id": "h0-r8",
+      "window": [
+        99,
+        119
+      ]
+    },
+    {
+      "bag": "B17",
+      "kind": "text",
+      "id": "F33-1",
+      "digest": "820f643ca0cd3c006656105b70cd78d987c8cba00ee97660ae51a493aef20478",
+      "window": [
+        141,
+        167
+      ]
+    },
+    {
+      "bag": "B18",
+      "kind": "notice",
+      "id": "F33-2",
+      "window": [
+        122,
+        135
+      ]
+    },
+    {
+      "bag": "B17",
+      "kind": "display",
+      "id": "P1-71",
+      "window": [
+        151,
+        179
+      ]
+    }
+  ]
+}

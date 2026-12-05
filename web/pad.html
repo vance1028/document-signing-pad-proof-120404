@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>模拟手写签批板 · 办事人确认页</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="pad-page">
+  <header class="pad-topbar">
+    <div style="font-weight:700;font-size:16px">🖋️ 窗口手写签批板（本地模拟）</div>
+    <span class="pill"><span class="dot" id="connDot"></span><span id="connText">连接台架…</span></span>
+    <div class="spacer" style="flex:1"></div>
+    <label class="small" style="color:#cbd5e1">设备
+      <select id="panelSel" style="width:auto;display:inline-block;margin-left:6px;background:#0f172a;color:#e2e8f0;border-color:#334155"></select>
+    </label>
+    <label class="small" style="color:#cbd5e1">页面
+      <select id="docSel" style="width:auto;display:inline-block;margin-left:6px;background:#0f172a;color:#e2e8f0;border-color:#334155"></select>
+    </label>
+    <a class="btn sm" href="/" style="background:#1d4ed8;color:#fff;border-color:#1d4ed8">办事员控制台 ↗</a>
+  </header>
+
+  <div class="pad-stage">
+    <!-- 设备屏幕 -->
+    <div class="device-bezel">
+      <div class="device-screen" id="deviceScreen">
+        <div class="screen-hud">
+          <span class="hud-pill" id="hudPanel">P2</span>
+          <span class="hud-pill" id="hudMode">visible</span>
+          <span class="hud-pill" id="hudViewport">viewport —</span>
+          <span class="hud-pill" id="hudTransform">zoom 1.00 · scroll 0,0</span>
+        </div>
+        <div class="screen-scroller" id="scroller">
+          <div class="doc-page" id="docPage"></div>
+        </div>
+      </div>
+      <div class="pad-controls" style="margin-top:14px;justify-content:center">
+        <button class="sm" id="zoomOut">－ 缩小</button>
+        <span class="zoom-val" id="zoomVal">100%</span>
+        <button class="sm" id="zoomIn">放大 ＋</button>
+        <button class="sm" id="scrollToTarget">滚动到签批栏</button>
+        <button class="sm danger" id="clearInk">清除笔迹</button>
+      </div>
+    </div>
+
+    <!-- 右侧操作栏 -->
+    <aside class="pad-side">
+      <div class="card">
+        <header><h2>本次确认对象</h2><span class="hint">一处勾选只对一条条件</span></header>
+        <div class="body" id="targetList"></div>
+      </div>
+
+      <div class="card">
+        <header><h2>在板上书写（合成笔迹）</h2></header>
+        <div class="body">
+          <p class="small muted" style="margin-top:0">可直接用鼠标/触屏在高亮签批栏内书写；也可一键生成确定性合成笔迹。项目只使用合成笔迹，不含任何真实签名。</p>
+          <div class="pad-controls">
+            <button id="genCheck">生成合成勾选</button>
+            <button id="genSign" class="primary">生成合成签名（3 笔）</button>
+          </div>
+          <hr class="sep">
+          <button class="teal" id="submitBtn" style="width:100%;font-size:15px;padding:12px">提交本次笔迹与实显证据</button>
+          <div class="small muted" id="submitHint" style="margin-top:8px"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <header><h2>提交结果 / 核验回执</h2></header>
+        <div class="body" id="submitResult"><p class="muted small">尚未提交。提交后这里显示设备回传的展示会话、页面摘要、签批区域、完整笔序标记以及台架核验结论。</p></div>
+      </div>
+
+      <div class="card">
+        <header><h2>设备协议差异</h2></header>
+        <div class="body small muted">
+          <p style="margin:0 0 6px"><b style="color:var(--amber)">旧板 P1（attestation=none）</b>：只给笔序坐标与校准；电脑端只有 <code>sent</code> 发送记录，展示端可能重排或停留旧页，需另取 <code>observed</code> 现场实显事实。</p>
+          <p style="margin:0"><b style="color:var(--teal)">新板 P2（attestation=visible）</b>：随提交附展示会话、文档摘要（SHA-256）、实际视口区域与完整笔序标记，记录为 <code>confirmed</code>。</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script type="module" src="/pad.js"></script>
+</body>
+</html>

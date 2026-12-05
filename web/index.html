@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>办件台架 · 办事员控制台</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">🖋️ 实体签批板页面见证 · 本地办件台架</div>
+    <div class="sub" id="envInfo">连接中…</div>
+    <div class="spacer"></div>
+    <span class="pill"><span class="dot" id="healthDot"></span><span id="healthText">API</span></span>
+    <a class="btn" href="/pad.html" target="_blank" rel="noopener" style="background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3)">打开模拟签批板 ↗</a>
+    <button class="primary" id="btnIngest">载入设备资料 inputs.json</button>
+    <button id="btnRefresh">刷新</button>
+  </header>
+
+  <main class="wrap">
+    <div class="tabs" id="tabs">
+      <button data-tab="materials" class="active">① 原文与签批栏</button>
+      <button data-tab="display">② 显示链路与设备</button>
+      <button data-tab="sign">③ 笔迹与确认</button>
+      <button data-tab="bags">④ 离线袋与投递</button>
+      <button data-tab="query">⑤ 跨站核验 / 案件</button>
+      <button data-tab="audit">⑥ 审计日志</button>
+    </div>
+
+    <!-- ① 原文与签批栏 -->
+    <section class="tab-pane active" id="tab-materials">
+      <div class="grid main">
+        <div class="grid" style="gap:16px">
+          <div class="card">
+            <header><h2>加载新文件</h2><span class="hint">原文字节独立留存并计算 SHA-256</span></header>
+            <div class="body">
+              <label class="field">单据号 / 文档 ID（docId）</label>
+              <input type="text" id="loadDocId" value="F40">
+              <label class="field">修订号 revision</label>
+              <input type="number" id="loadRev" value="1" min="1">
+              <label class="field">文件名</label>
+              <input type="text" id="loadName" value="new-handover.txt">
+              <label class="field">文件文本（UTF-8；也可选择本地 .txt）</label>
+              <textarea id="loadText" style="min-height:130px">F40 窗口交接说明
+条件一：随附器材清单与实物一致。
+条件二：周转箱于三日内归还。
+</textarea>
+              <div class="row" style="margin-top:8px">
+                <button class="primary" id="btnLoadText">加载文本为新原文</button>
+                <button id="btnPickFile">选择本地 .txt…</button>
+                <input type="file" id="filePick" accept=".txt,text/plain" style="display:none">
+              </div>
+              <p class="small muted" style="margin-bottom:0;margin-top:8px">未提供签批栏清单时，系统按行确定性自动排版（每条条件一个签批栏）。签批栏始终是独立记录，可在载入后于③中选用。</p>
+            </div>
+          </div>
+          <div class="card">
+            <header><h2>资料演练</h2></header>
+            <div class="body">
+              <div class="row">
+                <button class="teal" id="btnRunDemoHint" onclick="window.open('/pad.html?panel=P2&doc=F33&rev=2','_blank')">在新板 P2 上办理 F33 r2 补签 ↗</button>
+              </div>
+              <p class="small muted">命令行一键完整剧本（80 项断言：乱序袋、半笔不合并、防旧轨迹贴新文件、跨站放行、旧袋不可变）：<code>npm run demo</code>；历史资料回放分析：<code>npm run analyze</code>。</p>
+            </div>
+          </div>
+        </div>
+        <div class="grid" style="gap:16px">
+          <div class="card">
+            <header><h2>原文记录</h2><span class="hint" id="textCount"></span></header>
+            <div class="body tight" id="textList"></div>
+          </div>
+          <div class="card">
+            <header><h2>签批栏（独立记录）</h2><span class="hint">矩形为页面逻辑像素 [x,y,w,h]，左闭右开</span></header>
+            <div class="body tight" id="columnList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ② 显示链路 -->
+    <section class="tab-pane" id="tab-display">
+      <div class="grid cols-2">
+        <div class="card">
+          <header><h2>设备面板</h2></header>
+          <div class="body tight" id="panelList"></div>
+        </div>
+        <div class="card">
+          <header><h2>切换显示（电脑 → 签批板）</h2></header>
+          <div class="body">
+            <div class="row">
+              <div style="flex:1"><label class="field">面板</label><select id="sendPanel"></select></div>
+              <div style="flex:2"><label class="field">文档版本</label><select id="sendDoc"></select></div>
+            </div>
+            <label class="field">请求视口 viewport [x,y,w,h]（仅发送事实）</label>
+            <input type="text" id="sendViewport" value="0,0,800,610">
+            <div class="row" style="margin-top:10px">
+              <button class="primary" id="btnSend">发送页面到板（生成 sent 记录）</button>
+              <a class="btn" id="openPadLink" href="/pad.html" target="_blank">在签批板页面实际打开 ↗</a>
+            </div>
+            <p class="small muted">旧板 P1 <code>attestation=none</code>：发送只证明电脑发过；必须另有 observed 现场实显事实，或改用 P2 新板取得 confirmed 实显证据。</p>
+            <hr class="sep">
+            <div class="row">
+              <button class="danger sm" id="btnHalfResend">模拟 P1 重连（boot=h1）重发 h1/r8 半帧</button>
+            </div>
+            <pre class="json light" id="halfResult" style="max-height:180px">点击后向设备通道投递资料中的半条笔迹（仅 down，无 up；新 boot 与 h0/r8 不同接触）。</pre>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <header><h2>显示证据记录</h2><span class="hint">sent=仅发送 · observed=现场实显见证 · confirmed=新板回传实际区域/会话/摘要</span></header>
+        <div class="body tight" id="displayList"></div>
+      </div>
+    </section>
+
+    <!-- ③ 笔迹与确认 -->
+    <section class="tab-pane" id="tab-sign">
+      <div class="grid main">
+        <div class="grid" style="gap:16px">
+          <div class="card">
+            <header><h2>形成确认（核验后才可封袋）</h2></header>
+            <div class="body">
+              <label class="field">文档版本</label>
+              <select id="cfDoc"></select>
+              <label class="field">确认粒度</label>
+              <select id="cfGranularity">
+                <option value="column">栏目确认：一处勾选/签批只针对一条条件</option>
+                <option value="page">整页签批：绑定显示范围 + 全部必备条件</option>
+              </select>
+              <label class="field">目标签批栏（按住 Ctrl/Command 多选；栏目确认选一个）</label>
+              <select id="cfTargets" multiple size="5"></select>
+              <label class="field">引用笔迹接触（可多选组成一次签名；半笔不可选）</label>
+              <select id="cfContacts" multiple size="6"></select>
+              <label class="field">引用实显记录</label>
+              <select id="cfDisplay"></select>
+              <div class="row" style="margin-top:10px">
+                <button class="primary" id="btnCreateConf">核验并形成确认</button>
+              </div>
+              <div id="confResult"></div>
+            </div>
+          </div>
+        </div>
+        <div class="grid" style="gap:16px">
+          <div class="card">
+            <header><h2>笔迹接触记录</h2><span class="hint">身份键 = panel|boot|stroke；跨 boot 同 stroke id 也不合并</span></header>
+            <div class="body tight" id="contactList"></div>
+          </div>
+          <div class="card">
+            <header><h2>已形成的确认</h2></header>
+            <div class="body tight" id="confList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ④ 离线袋 -->
+    <section class="tab-pane" id="tab-bags">
+      <div class="grid main">
+        <div class="grid" style="gap:16px">
+          <div class="card">
+            <header><h2>封存离线回执袋</h2></header>
+            <div class="body">
+              <label class="field">选择已核验确认（自动汇集原文/实显/笔迹/交接包）</label>
+              <select id="bagConf"></select>
+              <label class="field">袋 ID（留空自动）</label>
+              <input type="text" id="bagId" placeholder="例如 B17">
+              <label class="field">随袋案件（下一窗口门禁对象，可选）</label>
+              <input type="text" id="bagCaseTitle" placeholder="例如：实物器材交付（确认收到器材）">
+              <div class="row" style="margin-top:10px">
+                <button class="teal" id="btnSealBag">封存袋</button>
+              </div>
+              <div id="sealResult"></div>
+              <hr class="sep">
+              <p class="small muted">追加新页/新版只能另封新袋；已封袋写入 <code>&lt;BENCH_HOME&gt;/bags/&lt;id&gt;.bag.json</code>，旧袋永远按原内容可查证。</p>
+            </div>
+          </div>
+          <div class="card">
+            <header><h2>新建更正说明袋（notice）</h2></header>
+            <div class="body">
+              <label class="field">袋 ID</label><input type="text" id="noticeBagId" value="B18">
+              <label class="field">说明包 ID</label><input type="text" id="noticeId" value="F33-2">
+              <label class="field">标题</label><input type="text" id="noticeTitle" value="F33 第二版更正说明：归还条件变更">
+              <label class="field">正文</label><textarea id="noticeBody">return 栏由“当班归回”更正为“在两日内归回”；receipt 栏未改。</textarea>
+              <div class="row" style="margin-top:8px"><button id="btnSealNotice">封存说明袋</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="grid" style="gap:16px">
+          <div class="card">
+            <header><h2>袋清单与投递</h2><span class="hint">投递目标：模拟窗口二收件台架（station=window-2）</span></header>
+            <div class="body tight" id="bagList"></div>
+          </div>
+          <div class="card">
+            <header><h2>窗口二收件箱（已收包）</h2><button class="sm" id="btnRefreshInbox" style="margin-left:auto">刷新</button></header>
+            <div class="body tight" id="inboxList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ⑤ 查询 / 案件 -->
+    <section class="tab-pane" id="tab-query">
+      <div class="card">
+        <header><h2>用新请求从各站核对可通行范围</h2>
+          <select id="queryStation" style="width:auto;margin-left:8px">
+            <option value="window-1">窗口一（本台架全部记录）</option>
+            <option value="window-2">窗口二（仅经袋投递物化的证据）</option>
+          </select>
+          <button class="primary sm" id="btnQuery" style="margin-left:auto">发起新核验请求</button>
+        </header>
+        <div class="body" id="queryReport"><p class="muted">选择站点后点击“发起新核验请求”。每次请求生成唯一 requestId 并写入审计。</p></div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <header><h2>业务案件与放行门禁</h2>
+          <button class="sm" id="btnNewCase" style="margin-left:auto">新建案件</button>
+        </header>
+        <div class="body tight" id="caseList"></div>
+      </div>
+    </section>
+
+    <!-- ⑥ 审计 -->
+    <section class="tab-pane" id="tab-audit">
+      <div class="grid cols-2">
+        <div class="card"><header><h2>事件流</h2><button class="sm" id="btnClearLogView" style="margin-left:auto">刷新</button></header><div class="body"><div class="logbox" id="eventLog"></div></div></div>
+        <div class="card"><header><h2>核验请求与回执</h2></header><div class="body tight" id="auditList"></div></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
